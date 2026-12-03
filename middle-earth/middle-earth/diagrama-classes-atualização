@@ -1,9 +1,5 @@
 # Diagrama de classes — Enciclopédia da Terra-média
 
-Este diagrama representa exatamente as classes implementadas em `src/main/java/school/sptech/middleearth/model/`
-(mais as classes de acesso ao banco). Ele usa a sintaxe **Mermaid**, que o GitHub renderiza automaticamente.
-No IntelliJ/VS Code, use a pré-visualização de Markdown com suporte a Mermaid (ou cole o código em <https://mermaid.live>).
-
 ## 1. Modelo (herança e relacionamentos)
 
 ```mermaid
@@ -116,8 +112,6 @@ classDiagram
     Artefato "*" --> "0..1" Personagem : personagem
 ```
 
-Todas as classes possuem construtor completo, getters e setters (omitidos acima para não poluir o desenho).
-
 ## 2. Classes de execução e acesso a dados
 
 ```mermaid
@@ -163,21 +157,4 @@ classDiagram
     CriaturaDAO ..> Conexao
     ArtefatoDAO ..> Conexao
     ArtefatoDAO ..> PersonagemDAO
-```
-
-## 3. Modelo do banco de dados (referência)
-
-```mermaid
-erDiagram
-    RACA ||--o{ PERSONAGEM : "id_raca"
-    TIPO_LOCALIDADE ||--o{ LOCALIDADE : "id_tipo_localidade"
-    LOCALIDADE ||--o{ PERSONAGEM : "id_localidade_origem"
-    LOCALIDADE ||--o{ CRIATURA : "id_localidade"
-    TIPO_CRIATURA ||--o{ CRIATURA : "id_tipo_criatura"
-    TIPO_ARTEFATO ||--o{ ARTEFATO : "id_tipo_artefato"
-    PERSONAGEM ||--o{ ARTEFATO : "id_personagem (opcional)"
-    PERSONAGEM ||--o| ELFO : "id_personagem"
-    PERSONAGEM ||--o| HUMANO : "id_personagem"
-    PERSONAGEM ||--o| ANAO : "id_personagem"
-    PERSONAGEM ||--o| HOBBIT : "id_personagem"
 ```
